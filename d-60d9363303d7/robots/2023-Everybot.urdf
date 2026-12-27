@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<!-- 2023 Everybot, after the build manual by FRC Team 118, the Robonauts (https://www.118everybot.org/2023-resources).
+     Simple shapes made by FRC Team 5053 with make-everybot.mjs. Not made or endorsed by Team 118.
+     From the manual: frame, wheels, tube lengths, arm pivot (46.0 in high), reach (roller 50.75 in high, 39.75 in ahead of the frame).
+     Estimated: weights (53.1 kg in all), arm speed, and the wrist in the middle of its swing.
+     Metres and kilograms. X = forward, Y = left, Z = up. The origin is on the floor under the middle of the robot. -->
+<robot name="2023 Everybot">
+  <material name="blue"><color rgba="0.08 0.20 0.62 1"/></material>
+  <material name="metal"><color rgba="0.78 0.80 0.83 1"/></material>
+  <material name="black"><color rgba="0.08 0.08 0.09 1"/></material>
+  <material name="white"><color rgba="0.92 0.92 0.92 1"/></material>
+  <material name="clear"><color rgba="0.62 0.78 0.88 1"/></material>
+
+  <link name="chassis">
+    <inertial><mass value="38"/></inertial>
+    <visual><origin xyz="0 0 0.066"/><geometry><box size="0.7188 0.4064 0.0406"/></geometry><material name="metal"/></visual>
+    <visual><origin xyz="0 0.2692 0.0813"/><geometry><box size="0.7188 0.0203 0.0889"/></geometry><material name="metal"/></visual>
+    <visual><origin xyz="0 -0.2692 0.0813"/><geometry><box size="0.7188 0.0203 0.0889"/></geometry><material name="metal"/></visual>
+    <visual><origin xyz="-0.2032 0 0.1372"/><geometry><box size="0.2032 0.1778 0.1143"/></geometry><material name="black"/></visual>
+    <visual name="bumper"><origin xyz="0.4013 0 0.127"/><geometry><box size="0.0813 0.7239 0.127"/></geometry><material name="black"/></visual>
+    <visual name="bumper"><origin xyz="-0.4013 0 0.127"/><geometry><box size="0.0813 0.7239 0.127"/></geometry><material name="black"/></visual>
+    <visual name="bumper"><origin xyz="0 0.3213 0.127"/><geometry><box size="0.7188 0.0813 0.127"/></geometry><material name="black"/></visual>
+    <visual name="bumper"><origin xyz="0 -0.3213 0.127"/><geometry><box size="0.7188 0.0813 0.127"/></geometry><material name="black"/></visual>
+  </link>
+
+  <!-- The fixed frame that carries the arm: uprights, leaning beams and supports -->
+  <link name="tower">
+    <inertial><mass value="5"/></inertial>
+    <visual><origin xyz="-0.3315 0.2438 0.3532" rpy="0 -1.5708 0"/><geometry><box size="0.5921 0.0254 0.0508"/></geometry><material name="metal"/></visual>
+    <visual><origin xyz="-0.3315 -0.2438 0.3532" rpy="0 -1.5708 0"/><geometry><box size="0.5921 0.0254 0.0508"/></geometry><material name="metal"/></visual>
+    <visual><origin xyz="-0.0195 0.2438 0.9504" rpy="0 -0.8726 0"/><geometry><box size="0.9245 0.0254 0.0508"/></geometry><material name="metal"/></visual>
+    <visual><origin xyz="-0.0195 -0.2438 0.9504" rpy="0 -0.8726 0"/><geometry><box size="0.9245 0.0254 0.0508"/></geometry><material name="metal"/></visual>
+    <visual><origin xyz="0.1546 0.2438 0.4902" rpy="0 -1.9638 0"/><geometry><box size="0.9103 0.0254 0.0254"/></geometry><material name="metal"/></visual>
+    <visual><origin xyz="0.1546 -0.2438 0.4902" rpy="0 -1.9638 0"/><geometry><box size="0.9103 0.0254 0.0254"/></geometry><material name="metal"/></visual>
+    <visual><origin xyz="0.2694 0 1.2948"/><geometry><box size="0.0254 0.4635 0.0254"/></geometry><material name="metal"/></visual>
+    <visual><origin xyz="-0.2514 0 0.6741"/><geometry><box size="0.0254 0.4635 0.0254"/></geometry><material name="metal"/></visual>
+  </link>
+  <joint name="tower_mount" type="fixed"><parent link="chassis"/><child link="tower"/><origin xyz="0 0 0"/></joint>
+
+  <!-- The driven arm. Folded, it points to the back; it swings down and forward until it reaches out over the front. -->
+  <link name="arm">
+    <inertial><mass value="2.5"/></inertial>
+    <visual><origin xyz="-0.2409 0.1981 0" rpy="0 -3.1416 0"/><geometry><box size="0.5326 0.0254 0.0508"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="-0.2409 -0.1981 0" rpy="0 -3.1416 0"/><geometry><box size="0.5326 0.0254 0.0508"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="-0.431 0 0"/><geometry><box size="0.0508 0.3708 0.0254"/></geometry><material name="blue"/></visual>
+  </link>
+  <joint name="arm_pivot" type="revolute">
+    <parent link="tower"/><child link="arm"/><origin xyz="0.1644 0 1.1674"/>
+    <axis xyz="0 1 0"/><limit lower="-2.7314" upper="0" velocity="1.5" effort="260"/>
+  </joint>
+
+  <!-- The hand. On the real robot a sheet of plastic turns it as the arm swings, without a motor of its own. -->
+  <link name="hand">
+    <inertial><mass value="4"/></inertial>
+    <visual><origin xyz="0.1429 0.1981 -0.1703" rpy="0 0.8727 0"/><geometry><box size="0.4445 0.0254 0.0254"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="0.1429 -0.1981 -0.1703" rpy="0 0.8727 0"/><geometry><box size="0.4445 0.0254 0.0254"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="0.304 0.2159 -0.3876" rpy="0 1.0920 0"/><geometry><box size="0.1502 0.0063 0.0762"/></geometry><material name="clear"/></visual>
+    <visual><origin xyz="0.304 -0.2159 -0.3876" rpy="0 1.0920 0"/><geometry><box size="0.1502 0.0063 0.0762"/></geometry><material name="clear"/></visual>
+    <visual><origin xyz="0.4677 0.2159 -0.499" rpy="0 0.3338 0"/><geometry><box size="0.2732 0.0063 0.0762"/></geometry><material name="clear"/></visual>
+    <visual><origin xyz="0.4677 -0.2159 -0.499" rpy="0 0.3338 0"/><geometry><box size="0.2732 0.0063 0.0762"/></geometry><material name="clear"/></visual>
+    <visual><origin xyz="0.5967 0 -0.5438" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0254" length="0.381"/></geometry><material name="black"/></visual>
+    <visual><origin xyz="0.5174 0 -0.5152" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0254" length="0.381"/></geometry><material name="black"/></visual>
+    <visual><origin xyz="0.3386 0 -0.4543" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0254" length="0.381"/></geometry><material name="black"/></visual>
+  </link>
+  <joint name="hand_follow" type="revolute">
+    <parent link="arm"/><child link="hand"/><origin xyz="-0.5072 0 0"/>
+    <axis xyz="0 1 0"/><limit lower="0.0000" upper="1.5795" velocity="1.5" effort="160"/>
+    <mimic joint="arm_pivot" multiplier="-0.5783"/>
+  </joint>
+
+  <!-- Six wheels, tank drive -->
+  <link name="lf"><inertial><mass value="0.6"/></inertial><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.0762" length="0.035"/></geometry><material name="white"/></visual></link>
+  <joint name="wheel_lf" type="continuous"><parent link="chassis"/><child link="lf"/><origin xyz="0.2515 0.2362 0.0762"/><axis xyz="0 1 0"/><limit velocity="52.8" effort="10"/></joint>
+  <link name="lm"><inertial><mass value="0.6"/></inertial><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.0762" length="0.035"/></geometry><material name="white"/></visual></link>
+  <joint name="wheel_lm" type="continuous"><parent link="chassis"/><child link="lm"/><origin xyz="0 0.2362 0.0762"/><axis xyz="0 1 0"/><limit velocity="52.8" effort="10"/></joint>
+  <link name="lb"><inertial><mass value="0.6"/></inertial><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.0762" length="0.035"/></geometry><material name="white"/></visual></link>
+  <joint name="wheel_lb" type="continuous"><parent link="chassis"/><child link="lb"/><origin xyz="-0.2515 0.2362 0.0762"/><axis xyz="0 1 0"/><limit velocity="52.8" effort="10"/></joint>
+  <link name="rf"><inertial><mass value="0.6"/></inertial><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.0762" length="0.035"/></geometry><material name="white"/></visual></link>
+  <joint name="wheel_rf" type="continuous"><parent link="chassis"/><child link="rf"/><origin xyz="0.2515 -0.2362 0.0762"/><axis xyz="0 1 0"/><limit velocity="52.8" effort="10"/></joint>
+  <link name="rm"><inertial><mass value="0.6"/></inertial><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.0762" length="0.035"/></geometry><material name="white"/></visual></link>
+  <joint name="wheel_rm" type="continuous"><parent link="chassis"/><child link="rm"/><origin xyz="0 -0.2362 0.0762"/><axis xyz="0 1 0"/><limit velocity="52.8" effort="10"/></joint>
+  <link name="rb"><inertial><mass value="0.6"/></inertial><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.0762" length="0.035"/></geometry><material name="white"/></visual></link>
+  <joint name="wheel_rb" type="continuous"><parent link="chassis"/><child link="rb"/><origin xyz="-0.2515 -0.2362 0.0762"/><axis xyz="0 1 0"/><limit velocity="52.8" effort="10"/></joint>
+
+  <!-- The rollers grab a cone or a cube from the substation shelf. They do not reach the floor: neither does the real one. -->
+  <intake link="hand" xyz="0.5337 0 -0.5966" diameter="0.45"/>
+  <ejector link="hand" xyz="0.5337 0 -0.5966" direction="0.6428 0 -0.7660" velocity="1.2"/>
+</robot>
