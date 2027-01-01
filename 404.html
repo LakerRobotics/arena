@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The arena has moved</title>
+<link rel="canonical" href="https://kerfyard.com/arena/">
+<script>
+// The arena moved to kerfyard.com. What follows ? and # in the address goes along, so a robot link still brings its robot.
+// The part after # never leaves this browser: it is not sent to any server, here or there.
+location.replace("https://kerfyard.com/arena/" + location.search + location.hash)
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://kerfyard.com/arena/"></noscript>
+<style>body{font:18px/1.5 system-ui,sans-serif;margin:15vh auto;max-width:32em;padding:0 1em;color:#222;background:#fff}a{color:#0b57d0}</style>
+</head>
+<body>
+<h1>The arena has moved</h1>
+<p>It is now at <a id="go" href="https://kerfyard.com/arena/">kerfyard.com/arena</a>. You should be taken there by itself. If not, use the link.</p>
+<script>document.getElementById("go").href = "https://kerfyard.com/arena/" + location.search + location.hash</script>
+</body>
+</html>
